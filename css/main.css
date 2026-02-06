@@ -1,0 +1,135 @@
+ html,
+ body,
+ #renderCanvas {
+     width: 100%;
+     height: 100%;
+     padding: 0;
+     margin: 0;
+     overflow: hidden;
+     background-color: #555555;
+ }
+
+ #crosshair-container {
+     position: fixed;
+     /* Fixed to the viewport */
+     left: 50%;
+     top: 50%;
+     transform: translate(-50%, -50%);
+     /* Center the container */
+     z-index: 1000;
+     /* Ensure it's above all other elements */
+ }
+
+ #crosshair-horizontal,
+ #crosshair-vertical {
+     position: absolute;
+     background-color: White;
+     /* Or any color you prefer */
+     border-radius: 1px;
+     /* Slightly rounded edges for a smoother look */
+ }
+
+ #crosshair-horizontal {
+     left: 50%;
+     top: -1px;
+     /* Shift up by half the thickness to center */
+     width: 16px;
+     /* Shorter length */
+     height: 2px;
+     /* Thinner line */
+     transform: translateX(-50%);
+ }
+
+ #crosshair-vertical {
+     top: 50%;
+     left: -1px;
+     /* Shift left by half the width to center */
+     height: 16px;
+     /* Shorter length */
+     width: 2px;
+     /* Thinner line */
+     transform: translateY(-50%);
+ }
+
+ #controlManual {
+     position: fixed;
+     left: 10px;
+     bottom: 10px;
+     background-color: rgba(0, 0, 0, 0.6);
+     color: white;
+     padding: 10px;
+     border-radius: 5px;
+     font-family: Arial, sans-serif;
+     font-size: 14px;
+     max-width: 200px;
+     z-index: 1001; /* To ensure it's above other elements */
+ }
+
+ #controlManual ul {
+     list-style: none;
+     padding: 0;
+     margin: 0;
+ }
+
+ #controlManual li {
+     margin-bottom: 5px;
+ }
+
+
+ #paintingDescription {
+    display: none; /* Initially hidden */
+    position: fixed; /* Fixed position */
+    left: 50%; /* Center horizontally */
+    bottom: 10%; /* Position from the bottom */
+    transform: translateX(-50%); /* Adjust horizontal centering */
+    color: white; /* Text color */
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    padding: 15px 20px; /* Padding around the text */
+    border-radius: 10px; /* Rounded corners */
+    text-align: center; /* Center text */
+    font-size: 16px; /* Text size */
+    font-family: Arial, sans-serif; /* Font family */
+    max-width: 80%; /* Maximum width */
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5); /* Shadow effect */
+    z-index: 1000; /* Ensure it's above other elements */
+    animation: fadeIn 1s;
+}
+
+#paintingTitle {
+    display: none; /* Initially hidden */
+    position: fixed; /* Fixed position */
+    left: 50%; /* Center horizontally */
+    bottom: 21%; /* Position from the bottom */
+    transform: translateX(-50%); /* Adjust horizontal centering */
+    color: white; /* Text color */
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    padding: 15px 20px; /* Padding around the text */
+    border-radius: 10px; /* Rounded corners */
+    text-align: center; /* Center text */
+    font-size: 20px; /* Text size */
+    font-family: Arial, sans-serif; /* Font family */
+    max-width: 80%; /* Maximum width */
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5); /* Shadow effect */
+    z-index: 1000; /* Ensure it's above other elements */
+    animation: fadeIn 1s;
+}
+
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
+
+ @keyframes fadeOut {
+     from {
+         opacity: 1;
+     }
+
+     to {
+         opacity: 0;
+     }
+ }

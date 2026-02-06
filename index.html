@@ -1,0 +1,97 @@
+<!--
+
+Un répertoire assets, scripts, dist, css
+
+Un fichier index.html
+Un fichier script-simple.js
+
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Musee HJV</title>
+    <link href="css/main.css" rel="stylesheet" />
+    <script src="dist/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.6.2/dat.gui.min.js"></script>
+    <script src="https://assets.babylonjs.com/generated/Assets.js"></script>
+    <script src="https://preview.babylonjs.com/ammo.js"></script>
+    <script src="https://preview.babylonjs.com/cannon.js"></script>
+    <script src="https://preview.babylonjs.com/Oimo.js"></script>
+    <script src="https://preview.babylonjs.com/earcut.min.js"></script>
+    <script src="https://preview.babylonjs.com/babylon.js"></script>
+    <script src="https://preview.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
+    <script src="https://preview.babylonjs.com/proceduralTexturesLibrary/babylonjs.proceduralTextures.min.js"></script>
+    <script src="https://preview.babylonjs.com/postProcessesLibrary/babylonjs.postProcess.min.js"></script>
+    <script src="https://preview.babylonjs.com/loaders/babylonjs.loaders.js"></script>
+    <script src="https://preview.babylonjs.com/serializers/babylonjs.serializers.min.js"></script>
+    <script src="https://preview.babylonjs.com/gui/babylon.gui.min.js"></script>
+    <script src="https://preview.babylonjs.com/inspector/babylon.inspector.bundle.js"></script>
+
+    <script src="dist/cannon.js"></script>
+    <script src="dist/Oimo.js"></script>
+    <script src="dist/babylon.gui.js"></script>
+    <script src="dist/babylon.objFileLoader.js"></script>
+    <style>
+        html,
+        body {
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #renderCanvas {
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="fps"></div>
+    <div id="crosshair-container">
+        <div id="crosshair-horizontal"></div>
+        <div id="crosshair-vertical"></div>
+    </div>
+
+    <div id="paintingTitle" style="display: none; position: absolute; color: white; background-color: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px;">
+        <!-- Text will be added dynamically -->
+    </div>   
+
+    <div id="paintingDescription" style="display: none; position: absolute; color: white; background-color: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px;">
+        <!-- Text will be added dynamically -->
+    </div>
+
+    <div id="controlManual">
+        <ul>
+            <li><b>SHIFT</b> - Accélérer</li>
+            <li><b>W A S D</b> - Se déplacer (ENG)</li>
+            <li><b>Z Q S D</b> - Se déplacer (FR)</li>
+
+            <!-- up down left right arrows -->
+            <li><b>↑ ← ↓ →</b> - Se déplacer</li>
+            <li><b>E</b> - Musique</li>
+            <li><b>N</b> - Ajouter un visiteur (3D model)</li>
+            <li><b>P</b> - Ajouter un visiteur (primitive)</li>
+            <li><b>R</b> - Supprimer tous les visiteurs</li>
+            <li><b>M</b> - Déplacer un visiteur aléatoire</li>
+            <li><b>I</b> - Informations sur les visiteurs</li>
+            <!-- Add more controls as needed -->
+        </ul>
+    </div>
+    
+
+    <canvas id="renderCanvas" class="offScreen"></canvas>
+    <script src="js/musee.js" type="module"></script>
+</body>
+
+</html>
